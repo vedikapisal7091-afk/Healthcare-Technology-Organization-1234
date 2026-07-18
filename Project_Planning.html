@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AWS Control Tower Project Dashboard</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        awsNavy: '#0c1b30',
+                        awsDarkBlue: '#050b14',
+                        awsBlue: '#1e62d0',
+                        awsOrange: '#ec7211',
+                        metricBlue: '#146eb4',
+                        statusGreen: '#2ca02c',
+                        statusOrange: '#ff7f0e',
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+    </style>
+</head>
+<button
+style="position:fixed;right:20px;bottom:20px;padding:12px 25px;background:#2563eb;color:white;border:none;border-radius:8px;cursor:pointer;"
+onclick="window.location.href='AWS Control Tower Setup.html'">
+Next ➜
+</button>
+<body class="bg-slate-100 min-h-screen flex text-slate-800">
+
+    <aside class="w-80 bg-awsNavy flex flex-col justify-between shrink-0 text-slate-300 border-r border-slate-800 min-h-screen">
+        <div class="p-6">
+            <div class="flex items-center gap-3 mb-8">
+                <div class="text-awsOrange text-4xl">
+                    <i class="fa-brands fa-aws"></i>
+                </div>
+                <div>
+                    <h2 class="font-bold text-white text-sm tracking-wide uppercase">AWS Control Tower</h2>
+                    <p class="text-xs text-slate-400">Project Dashboard</p>
+                </div>
+            </div>
+
+            <div class="space-y-1.5">
+                <p class="text-xs font-semibold text-slate-500 uppercase tracking-wider mb-3 px-3">Project Epics</p>
+                
+                <a href="#" class="flex items-center gap-3 px-3 py-2.5 rounded-lg bg-awsBlue text-white font-medium transition-all">
+                    <span class="w-7 h-7 flex items-center justify-center bg-white/10 rounded-md"><i class="fa-solid fa-list-check text-xs"></i></span>
+                    <span class="text-sm">1. Project Planning</span>
+                </a>
+
+                <a href="#" class="flex items-center gap-3 px-3 py-2.5 rounded-lg hover:bg-slate-800/50 hover:text-white transition-all">
+                    <span class="w-7 h-7 flex items-center justify-center bg-slate-800 rounded-md text-slate-400"><i class="fa-solid fa-server text-xs"></i></span>
+                    <span class="text-sm">2. AWS Control Tower Setup</span>
+                </a>
+
+                <a href="#" class="flex items-center gap-3 px-3 py-2.5 rounded-lg hover:bg-slate-800/50 hover:text-white transition-all">
+                    <span class="w-7 h-7 flex items-center justify-center bg-slate-800 rounded-md text-slate-400"><i class="fa-solid fa-network-wired text-xs"></i></span>
+                    <span class="text-sm">3. Multi-Account Management</span>
+                </a>
+
+                <a href="#" class="flex items-center gap-3 px-3 py-2.5 rounded-lg hover:bg-slate-800/50 hover:text-white transition-all">
+                    <span class="w-7 h-7 flex items-center justify-center bg-slate-800 rounded-md text-slate-400"><i class="fa-solid fa-shield-halved text-xs"></i></span>
+                    <span class="text-sm">4. Identity & Security</span>
+                </a>
+
+                <a href="#" class="flex items-center gap-3 px-3 py-2.5 rounded-lg hover:bg-slate-800/50 hover:text-white transition-all">
+                    <span class="w-7 h-7 flex items-center justify-center bg-slate-800 rounded-md text-slate-400"><i class="fa-solid fa-gavel text-xs"></i></span>
+                    <span class="text-sm">5. Intelligent Governance</span>
+                </a>
+
+                <a href="#" class="flex items-center gap-3 px-3 py-2.5 rounded-lg hover:bg-slate-800/50 hover:text-white transition-all">
+                    <span class="w-7 h-7 flex items-center justify-center bg-slate-800 rounded-md text-slate-400"><i class="fa-solid fa-chart-line text-xs"></i></span>
+                    <span class="text-sm">6. Monitoring & Logging</span>
+                </a>
+
+                <a href="#" class="flex items-center gap-3 px-3 py-2.5 rounded-lg hover:bg-slate-800/50 hover:text-white transition-all">
+                    <span class="w-7 h-7 flex items-center justify-center bg-slate-800 rounded-md text-slate-400"><i class="fa-solid fa-calculator text-xs"></i></span>
+                    <span class="text-sm">7. Backup & Cost Management</span>
+                </a>
+
+                <a href="#" class="flex items-center gap-3 px-3 py-2.5 rounded-lg hover:bg-slate-800/50 hover:text-white transition-all">
+                    <span class="w-7 h-7 flex items-center justify-center bg-slate-800 rounded-md text-slate-400"><i class="fa-solid fa-cloud-arrow-up text-xs"></i></span>
+                    <span class="text-sm">8. Testing & Deployment</span>
+                </a>
+            </div>
+        </div>
+
+        <div class="p-6 border-t border-slate-800">
+            <a href="#" class="flex items-center gap-3 px-3 py-2 rounded-lg hover:bg-red-950/40 hover:text-red-400 transition-all text-slate-400">
+                <i class="fa-solid fa-right-from-bracket"></i>
+                <span class="text-sm font-medium">Logout</span>
+            </a>
+        </div>
+    </aside>
+
+    <div class="flex-1 flex flex-col justify-between min-h-screen overflow-x-auto">
+        <header class="bg-white border-b border-slate-200 px-8 py-4 flex items-center justify-between">
+            <div class="flex items-center gap-4">
+                <button class="text-slate-600 hover:text-slate-800 text-lg">
+                    <i class="fa-solid fa-bars"></i>
+                </button>
+                <h1 class="text-lg font-semibold text-slate-700">Welcome, Dev Team 👋</h1>
+            </div>
+
+            <div class="flex items-center gap-6">
+                <div class="relative cursor-pointer">
+                    <i class="fa-regular fa-bell text-xl text-slate-600 hover:text-slate-800"></i>
+                    <span class="absolute -top-1.5 -right-1.5 bg-red-500 text-white text-[10px] w-4.5 h-4.5 font-bold rounded-full flex items-center justify-center border-2 border-white">3</span>
+                </div>
+                <div class="flex items-center gap-2 cursor-pointer border-l pl-6 border-slate-200">
+                    <div class="w-8 h-8 rounded-full bg-awsBlue/20 text-awsBlue flex items-center justify-center font-bold text-sm">
+                        <i class="fa-solid fa-user text-sm"></i>
+                    </div>
+                    <span class="text-sm font-semibold text-slate-700">Member 1</span>
+                    <i class="fa-solid fa-chevron-down text-xs text-slate-400"></i>
+                </div>
+            </div>
+        </header>
+
+        <main class="p-8 space-y-6 flex-1">
+            <h2 class="text-2xl font-bold text-slate-800">Member 1 – Project Planning Dashboard</h2>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                <div class="bg-white p-5 rounded-xl border border-slate-200/80 shadow-sm flex items-center gap-4">
+                    <div class="w-14 h-14 rounded-full bg-blue-50 text-awsBlue flex items-center justify-center text-2xl shrink-0">
+                        <i class="fa-solid fa-clipboard-list"></i>
+                    </div>
+                    <div>
+                        <p class="text-xs text-slate-500 font-semibold uppercase tracking-wider">Total Requirements</p>
+                        <h3 class="text-3xl font-extrabold text-slate-800 my-0.5">16</h3>
+                        <p class="text-xs text-awsBlue font-medium hover:underline cursor-pointer">All Requirements</p>
+                    </div>
+                </div>
+
+                <div class="bg-white p-5 rounded-xl border border-slate-200/80 shadow-sm flex items-center gap-4">
+                    <div class="w-14 h-14 rounded-full bg-green-50 text-statusGreen flex items-center justify-center text-2xl shrink-0">
+                        <i class="fa-regular fa-circle-check"></i>
+                    </div>
+                    <div>
+                        <p class="text-xs text-slate-500 font-semibold uppercase tracking-wider">Completed Tasks</p>
+                        <h3 class="text-3xl font-extrabold text-slate-800 my-0.5">10</h3>
+                        <p class="text-xs text-statusGreen font-medium">62.5% Completed</p>
+                    </div>
+                </div>
+
+                <div class="bg-white p-5 rounded-xl border border-slate-200/80 shadow-sm flex items-center gap-4">
+                    <div class="w-14 h-14 rounded-full bg-orange-50 text-statusOrange flex items-center justify-center text-2xl shrink-0">
+                        <i class="fa-regular fa-clock"></i>
+                    </div>
+                    <div>
+                        <p class="text-xs text-slate-500 font-semibold uppercase tracking-wider">Pending Tasks</p>
+                        <h3 class="text-3xl font-extrabold text-slate-800 my-0.5">6</h3>
+                        <p class="text-xs text-statusOrange font-medium">37.5% Pending</p>
+                    </div>
+                </div>
+
+                <div class="bg-white p-5 rounded-xl border border-slate-200/80 shadow-sm flex items-center gap-4">
+                    <div class="w-14 h-14 rounded-full bg-purple-50 text-purple-600 flex items-center justify-center text-2xl shrink-0">
+                        <i class="fa-solid fa-chart-line"></i>
+                    </div>
+                    <div>
+                        <p class="text-xs text-slate-500 font-semibold uppercase tracking-wider">Project Progress</p>
+                        <h3 class="text-3xl font-extrabold text-slate-800 my-0.5">62.5%</h3>
+                        <p class="text-xs text-purple-600 font-medium">Overall Progress</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                <div class="bg-white p-6 rounded-xl border border-slate-200 shadow-sm flex flex-col justify-between">
+                    <h3 class="font-bold text-slate-800 mb-6 text-md">Task Status Overview</h3>
+                    <div class="flex flex-col sm:flex-row items-center justify-around gap-6 py-2">
+                        <div class="relative w-44 h-44">
+                            <svg class="w-full h-full transform -rotate-90" viewBox="0 0 42 42">
+                                <circle cx="21" cy="21" r="15.915" fill="transparent" stroke="#e2e8f0" stroke-width="5"></circle>
+                                
+                                <circle cx="21" cy="21" r="15.915" fill="transparent" stroke="#2ca02c" stroke-width="5" 
+                                        stroke-dasharray="62.5 37.5" stroke-dashoffset="0"></circle>
+                                
+                                <circle cx="21" cy="21" r="15.915" fill="transparent" stroke="#1e62d0" stroke-width="5" 
+                                        stroke-dasharray="25 75" stroke-dashoffset="-62.5"></circle>
+                                
+                                <circle cx="21" cy="21" r="15.915" fill="transparent" stroke="#ff7f0e" stroke-width="5" 
+                                        stroke-dasharray="12.5 87.5" stroke-dashoffset="-87.5"></circle>
+                            </svg>
+                            <div class="absolute inset-0 flex flex-col items-center justify-center">
+                                <span class="text-2xl font-black text-slate-800">62.5%</span>
+                                <span class="text-[10px] text-slate-400 font-bold uppercase tracking-wider">Done</span>
+                            </div>
+                        </div>
+
+                        <div class="space-y-4 w-full sm:w-1/2">
+                            <div class="flex items-center justify-between border-b pb-1.5 border-slate-100">
+                                <div class="flex items-center gap-2">
+                                    <span class="w-3.5 h-3.5 rounded-full bg-statusGreen"></span>
+                                    <span class="text-sm font-medium text-slate-600">Completed</span>
+                                </div>
+                                <span class="text-sm font-bold text-slate-800">62.5%</span>
+                            </div>
+                            <div class="flex items-center justify-between border-b pb-1.5 border-slate-100">
+                                <div class="flex items-center gap-2">
+                                    <span class="w-3.5 h-3.5 rounded-full bg-awsBlue"></span>
+                                    <span class="text-sm font-medium text-slate-600">In Progress</span>
+                                </div>
+                                <span class="text-sm font-bold text-slate-800">25.0%</span>
+                            </div>
+                            <div class="flex items-center justify-between">
+                                <div class="flex items-center gap-2">
+                                    <span class="w-3.5 h-3.5 rounded-full bg-statusOrange"></span>
+                                    <span class="text-sm font-medium text-slate-600">Pending</span>
+                                </div>
+                                <span class="text-sm font-bold text-slate-800">12.5%</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="bg-white p-6 rounded-xl border border-slate-200 shadow-sm flex flex-col justify-between">
+                    <h3 class="font-bold text-slate-800 mb-4 text-md">Project Progress</h3>
+                    <div class="relative w-full h-48 flex items-end">
+                        
+                        <div class="absolute left-10 right-0 top-0 bottom-8 flex flex-col justify-between pointer-events-none text-[10px] text-slate-400">
+                            <div class="border-b border-slate-100 w-full pb-1 flex justify-between"><span>100%</span></div>
+                            <div class="border-b border-slate-100 w-full pb-1 flex justify-between"><span>75%</span></div>
+                            <div class="border-b border-slate-100 w-full pb-1 flex justify-between"><span>50%</span></div>
+                            <div class="border-b border-slate-100 w-full pb-1 flex justify-between"><span>25%</span></div>
+                            <div class="w-full pb-1 flex justify-between"><span>0%</span></div>
+                        </div>
+
+                        <div class="absolute left-10 right-0 top-0 bottom-8">
+                            <svg class="w-full h-full overflow-visible" preserveAspectRatio="none" viewBox="0 0 300 100">
+                                <path d="M 10 85 L 100 65 L 190 45 L 280 37.5 L 280 100 L 10 100 Z" fill="rgba(30, 98, 208, 0.1)"></path>
+                                <path d="M 10 85 L 100 65 L 190 45 L 280 37.5" fill="none" stroke="#1e62d0" stroke-width="2.5"></path>
+                                <circle cx="10" cy="85" r="4" fill="#1e62d0"></circle>
+                                <circle cx="100" cy="65" r="4" fill="#1e62d0"></circle>
+                                <circle cx="190" cy="45" r="4" fill="#1e62d0"></circle>
+                                <circle cx="280" cy="37.5" r="4" fill="#1e62d0"></circle>
+                            </svg>
+                        </div>
+
+                        <div class="w-full flex justify-between pl-10 text-xs font-semibold text-slate-500">
+                            <span>Week 1</span>
+                            <span>Week 2</span>
+                            <span>Week 3</span>
+                            <span>Week 4</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                <div class="bg-white p-6 rounded-xl border border-slate-200 shadow-sm flex flex-col justify-between">
+                    <div>
+                        <h3 class="font-bold text-slate-800 mb-4 text-md">Milestones</h3>
+                        <div class="overflow-x-auto">
+                            <table class="w-full text-left border-collapse text-sm">
+                                <thead>
+                                    <tr class="text-slate-400 font-semibold border-b border-slate-100">
+                                        <th class="py-2.5">Milestone</th>
+                                        <th class="py-2.5">Target Date</th>
+                                        <th class="py-2.5 text-right">Status</th>
+                                    </tr>
+                                </thead>
+                                <tbody class="divide-y divide-slate-100 font-medium text-slate-700">
+                                    <tr>
+                                        <td class="py-3">Requirements Gathering</td>
+                                        <td class="py-3 text-slate-500">10 Jan 2025</td>
+                                        <td class="py-3 text-right"><span class="px-2 py-1 rounded text-xs font-bold bg-green-50 text-green-600">Completed</span></td>
+                                    </tr>
+                                    <tr>
+                                        <td class="py-3">Project Planning</td>
+                                        <td class="py-3 text-slate-500">20 Jan 2025</td>
+                                        <td class="py-3 text-right"><span class="px-2 py-1 rounded text-xs font-bold bg-green-50 text-green-600">Completed</span></td>
+                                    </tr>
+                                    <tr>
+                                        <td class="py-3">Team Assignment</td>
+                                        <td class="py-3 text-slate-500">30 Jan 2025</td>
+                                        <td class="py-3 text-right"><span class="px-2 py-1 rounded text-xs font-bold bg-green-50 text-green-600">Completed</span></td>
+                                    </tr>
+                                    <tr>
+                                        <td class="py-3">Project Kickoff</td>
+                                        <td class="py-3 text-slate-500">05 Feb 2025</td>
+                                        <td class="py-3 text-right"><span class="px-2 py-1 rounded text-xs font-bold bg-blue-50 text-blue-600">In Progress</span></td>
+                                    </tr>
+                                    <tr>
+                                        <td class="py-3">Initial Review</td>
+                                        <td class="py-3 text-slate-500">15 Feb 2025</td>
+                                        <td class="py-3 text-right"><span class="px-2 py-1 rounded text-xs font-bold bg-orange-50 text-orange-600">Pending</span></td>
+                                    </tr>
+                                    <tr>
+                                        <td class="py-3">Final Review</td>
+                                        <td class="py-3 text-slate-500">28 Feb 2025</td>
+                                        <td class="py-3 text-right"><span class="px-2 py-1 rounded text-xs font-bold bg-orange-50 text-orange-600">Pending</span></td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                    <div class="mt-5 pt-4 border-t border-slate-100 flex flex-wrap gap-4 items-center justify-between text-xs text-slate-500 font-bold">
+                        <div>Total Milestones: 6</div>
+                        <div class="flex gap-3">
+                            <span class="text-green-600">Completed: 3</span>
+                            <span class="text-blue-600">In Progress: 1</span>
+                            <span class="text-orange-600">Pending: 2</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="bg-white p-6 rounded-xl border border-slate-200 shadow-sm flex flex-col justify-between">
+                    <div>
+                        <h3 class="font-bold text-slate-800 mb-4 text-md">Recent Activities</h3>
+                        <div class="overflow-x-auto">
+                            <table class="w-full text-left border-collapse text-sm">
+                                <thead>
+                                    <tr class="text-slate-400 font-semibold border-b border-slate-100">
+                                        <th class="py-2.5">Activity</th>
+                                        <th class="py-2.5">Description</th>
+                                        <th class="py-2.5 text-right">Date</th>
+                                    </tr>
+                                </thead>
+                                <tbody class="divide-y divide-slate-100 font-medium text-slate-700">
+                                    <tr>
+                                        <td class="py-3">Collected project requirements</td>
+                                        <td class="py-3 text-slate-500">All requirements collected from stakeholders</td>
+                                        <td class="py-3 text-right text-slate-500 whitespace-nowrap">01 Jun 2025</td>
+                                    </tr>
+                                    <tr>
+                                        <td class="py-3">Defined project scope</td>
+                                        <td class="py-3 text-slate-500">Project scope defined and approved</td>
+                                        <td class="py-3 text-right text-slate-500 whitespace-nowrap">02 Jun 2025</td>
+                                    </tr>
+                                    <tr>
+                                        <td class="py-3">Identified stakeholders</td>
+                                        <td class="py-3 text-slate-500">Key stakeholders identified</td>
+                                        <td class="py-3 text-right text-slate-500 whitespace-nowrap">03 Jun 2025</td>
+                                    </tr>
+                                    <tr>
+                                        <td class="py-3">Prepared requirement document</td>
+                                        <td class="py-3 text-slate-500">Requirement document prepared</td>
+                                        <td class="py-3 text-right text-slate-500 whitespace-nowrap">04 Jun 2025</td>
+                                    </tr>
+                                    <tr>
+                                        <td class="py-3">Created project timeline</td>
+                                        <td class="py-3 text-slate-500">Timeline created with milestones</td>
+                                        <td class="py-3 text-right text-slate-500 whitespace-nowrap">05 Jun 2025</td>
+                                    </tr>
+                                    <tr>
+                                        <td class="py-3">Assigned team members</td>
+                                        <td class="py-3 text-slate-500">Team members assigned to tasks</td>
+                                        <td class="py-3 text-right text-slate-500 whitespace-nowrap">06 Jun 2025</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                    <div class="mt-5 pt-4">
+                        <button class="px-4 py-2 border border-blue-600 text-blue-600 rounded-lg text-xs font-bold hover:bg-blue-50 transition-all flex items-center gap-2">
+                            View All Activities <i class="fa-solid fa-arrow-right"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <footer class="bg-white border-t border-slate-200 px-8 py-4 flex flex-wrap gap-4 items-center justify-between text-xs text-slate-500 font-semibold">
+            <div class="flex items-center gap-2">
+                <i class="fa-regular fa-calendar text-slate-400"></i>
+                <span>Project Start Date: 01 Jun 2025</span>
+            </div>
+            <div class="flex items-center gap-2">
+                <i class="fa-regular fa-clock text-slate-400"></i>
+                <span>Last Updated: 30 Jun 2025 10:30 AM</span>
+            </div>
+            <div class="flex items-center gap-2">
+                <i class="fa-solid fa-user-gear text-slate-400"></i>
+                <span>Project Manager: <span class="text-slate-700">Dev Team</span></span>
+            </div>
+        </footer>
+    </div>
+
+</body>
+</html>

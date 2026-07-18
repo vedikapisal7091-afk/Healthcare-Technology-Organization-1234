@@ -1,0 +1,430 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Member 7 - Backup & Cost Management Dashboard</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f8fafc;
+        }
+    </style>
+</head>
+<button
+style="position:fixed;right:20px;bottom:20px;padding:12px 25px;background:#2563eb;color:white;border:none;border-radius:8px;cursor:pointer;"
+onclick="window.location.href='Testing&Deployment.html'">
+Next ➜
+</button>
+<body class="flex min-h-screen text-slate-800">
+
+    <aside class="w-64 bg-[#0a192f] text-slate-300 flex flex-col justify-between shrink-0">
+        <div>
+            <div class="p-6 border-b border-slate-700">
+                <div class="text-amber-500 font-bold text-xl flex items-center gap-2">
+                    <i class="fab fa-aws text-2xl"></i>
+                    <span class="text-white text-sm font-semibold tracking-wide block">aws</span>
+                </div>
+                <div class="text-white font-bold text-sm mt-2">AWS Control Tower</div>
+                <div class="text-xs text-slate-400">Project Dashboard</div>
+            </div>
+
+            <div class="p-4">
+                <div class="text-xs font-semibold text-blue-400 uppercase tracking-wider mb-3">Project Epics</div>
+                <nav class="space-y-1 text-xs">
+                    <a href="#" class="flex items-center gap-3 px-3 py-2.5 rounded hover:bg-slate-800 transition">
+                        <i class="fa-regular fa-calendar-check w-4"></i> 1. Project Planning
+                    </a>
+                    <a href="#" class="flex items-center gap-3 px-3 py-2.5 rounded hover:bg-slate-800 transition">
+                        <i class="fa-solid fa-cloud w-4"></i> 2. AWS Control Tower Setup
+                    </a>
+                    <a href="#" class="flex items-center gap-3 px-3 py-2.5 rounded hover:bg-slate-800 transition">
+                        <i class="fa-solid fa-table-cells-large w-4"></i> 3. Multi-Account Management
+                    </a>
+                    <a href="#" class="flex items-center gap-3 px-3 py-2.5 rounded hover:bg-slate-800 transition">
+                        <i class="fa-solid fa-shield-halved w-4"></i> 4. Identity & Security
+                    </a>
+                    <a href="#" class="flex items-center gap-3 px-3 py-2.5 rounded hover:bg-slate-800 transition">
+                        <i class="fa-solid fa-gavel w-4"></i> 5. Intelligent Governance
+                    </a>
+                    <a href="#" class="flex items-center gap-3 px-3 py-2.5 rounded hover:bg-slate-800 transition">
+                        <i class="fa-solid fa-list-check w-4"></i> 6. Monitoring & Logging
+                    </a>
+                    <a href="#" class="flex items-center gap-3 px-3 py-2.5 rounded bg-blue-600 text-white font-medium transition">
+                        <i class="fa-solid fa-wallet w-4"></i> 7. Backup & Cost Management
+                    </a>
+                    <a href="#" class="flex items-center gap-3 px-3 py-2.5 rounded hover:bg-slate-800 transition">
+                        <i class="fa-solid fa-rocket w-4"></i> 8. Testing & Deployment
+                    </a>
+                </nav>
+            </div>
+        </div>
+
+        <div class="p-4 border-t border-slate-700 text-xs">
+            <a href="#" class="flex items-center gap-3 px-3 py-2.5 rounded hover:bg-slate-800 transition text-slate-400 hover:text-white">
+                <i class="fa-solid fa-sign-out-alt w-4"></i> Logout
+            </a>
+        </div>
+    </aside>
+
+    <main class="flex-1 flex flex-col min-w-0">
+        
+        <header class="bg-white border-b border-slate-200 h-16 flex items-center justify-between px-8 shrink-0">
+            <div class="flex items-center gap-4">
+                <button class="text-slate-600 hover:text-slate-900"><i class="fa-solid fa-bars text-lg"></i></button>
+                <h1 class="font-semibold text-slate-700 flex items-center gap-1">Welcome, Dev Team <span class="text-amber-500">👋</span></h1>
+            </div>
+            <div class="flex items-center gap-6">
+                <div class="relative cursor-pointer">
+                    <i class="fa-regular fa-bell text-xl text-slate-600"></i>
+                    <span class="absolute -top-1 -right-1 bg-red-500 text-white text-[10px] w-4 h-4 rounded-full flex items-center justify-center font-bold">3</span>
+                </div>
+                <div class="flex items-center gap-2 cursor-pointer bg-slate-50 px-3 py-1.5 rounded-full border border-slate-200">
+                    <div class="w-7 h-7 bg-purple-700 rounded-full flex items-center justify-center text-white text-xs font-semibold">
+                        M7
+                    </div>
+                    <span class="text-sm font-medium text-slate-700">Member 7</span>
+                    <i class="fa-solid fa-chevron-down text-xs text-slate-400"></i>
+                </div>
+            </div>
+        </header>
+
+        <div class="p-8 space-y-6 overflow-y-auto flex-1">
+            
+            <h2 class="text-2xl font-bold text-slate-800">Member 7 – Backup & Cost Management Dashboard</h2>
+
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-6">
+                <div class="bg-white p-6 rounded-xl border border-slate-200 flex items-center gap-4 shadow-sm">
+                    <div class="w-12 h-12 bg-blue-50 text-blue-600 rounded-full flex items-center justify-center text-xl">
+                        <i class="fa-solid fa-database"></i>
+                    </div>
+                    <div>
+                        <div class="text-xs text-slate-500 font-medium uppercase">Backup Jobs</div>
+                        <div class="text-3xl font-bold mt-0.5">24</div>
+                        <div class="text-xs text-blue-600 font-semibold mt-1">Completed This Month</div>
+                    </div>
+                </div>
+                <div class="bg-white p-6 rounded-xl border border-slate-200 flex items-center gap-4 shadow-sm">
+                    <div class="w-12 h-12 bg-green-50 text-green-600 rounded-full flex items-center justify-center text-xl">
+                        <i class="fa-regular fa-circle-check"></i>
+                    </div>
+                    <div>
+                        <div class="text-xs text-slate-500 font-medium uppercase">Backup Success Rate</div>
+                        <div class="text-3xl font-bold mt-0.5">95%</div>
+                        <div class="text-xs text-green-600 font-semibold mt-1">Healthy</div>
+                    </div>
+                </div>
+                <div class="bg-white p-6 rounded-xl border border-slate-200 flex items-center gap-4 shadow-sm">
+                    <div class="w-12 h-12 bg-amber-50 text-amber-600 rounded-full flex items-center justify-center text-xl">
+                        <i class="fa-solid fa-dollar-sign"></i>
+                    </div>
+                    <div>
+                        <div class="text-xs text-slate-500 font-medium uppercase">Monthly AWS Cost</div>
+                        <div class="text-3xl font-bold mt-0.5">$12,450</div>
+                        <div class="text-xs text-green-600 font-semibold mt-1"><i class="fa-solid fa-arrow-down"></i> 8% vs Last Month</div>
+                    </div>
+                </div>
+                <div class="bg-white p-6 rounded-xl border border-slate-200 flex items-center gap-4 shadow-sm">
+                    <div class="w-12 h-12 bg-purple-50 text-purple-600 rounded-full flex items-center justify-center text-xl">
+                        <i class="fa-solid fa-piggy-bank"></i>
+                    </div>
+                    <div>
+                        <div class="text-xs text-slate-500 font-medium uppercase">Active Budgets</div>
+                        <div class="text-3xl font-bold mt-0.5">5</div>
+                        <div class="text-xs text-amber-600 font-semibold mt-1">2 Alerts</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+                <div class="bg-white p-6 rounded-xl border border-slate-200 shadow-sm flex flex-col justify-between">
+                    <h3 class="text-sm font-bold text-slate-700 mb-4">Backup Status</h3>
+                    <div class="h-44 flex items-center justify-center">
+                        <canvas id="backupStatusChart"></canvas>
+                    </div>
+                    <div class="mt-4 p-2 bg-green-50 rounded text-center text-xs text-green-700 font-semibold border border-green-100">
+                        <i class="fa-solid fa-shield-halved"></i> Backup systems are healthy
+                    </div>
+                </div>
+
+                <div class="bg-white p-6 rounded-xl border border-slate-200 shadow-sm flex flex-col justify-between">
+                    <h3 class="text-sm font-bold text-slate-700 mb-4">Monthly Cost Trend</h3>
+                    <div class="h-44 flex items-center justify-center">
+                        <canvas id="costTrendChart"></canvas>
+                    </div>
+                    <div class="mt-4 p-2 bg-green-50 rounded text-center text-xs text-green-700 font-semibold border border-green-100">
+                        <i class="fa-solid fa-circle-down"></i> Costs reduced by 8% compared to last month
+                    </div>
+                </div>
+
+                <div class="bg-white p-6 rounded-xl border border-slate-200 shadow-sm flex flex-col justify-between">
+                    <h3 class="text-sm font-bold text-slate-700 mb-4">Cost by Service</h3>
+                    <div class="h-44 flex items-center justify-center">
+                        <canvas id="costServiceChart"></canvas>
+                    </div>
+                    <div class="mt-4 p-2 bg-blue-50 rounded text-center text-xs text-blue-700 font-semibold border border-blue-100">
+                        <i class="fa-solid fa-lightbulb"></i> Use Savings Plans for more cost optimization
+                    </div>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                <div class="bg-white p-6 rounded-xl border border-slate-200 shadow-sm flex flex-col justify-between">
+                    <div>
+                        <h3 class="text-sm font-bold text-slate-700 mb-4">Recent Backup Jobs</h3>
+                        <div class="overflow-x-auto">
+                            <table class="w-full text-left text-xs text-slate-600">
+                                <thead>
+                                    <tr class="border-b border-slate-200 text-slate-400 font-semibold">
+                                        <th class="pb-3">Job ID</th>
+                                        <th class="pb-3">Resource</th>
+                                        <th class="pb-3">Backup Type</th>
+                                        <th class="pb-3">Status</th>
+                                        <th class="pb-3">Start Time</th>
+                                    </tr>
+                                </thead>
+                                <tbody class="divide-y divide-slate-100 font-medium">
+                                    <tr>
+                                        <td class="py-3">BKP-1001</td>
+                                        <td class="py-3 font-semibold text-slate-800">RDS-HealthcareApp</td>
+                                        <td class="py-3 text-slate-500">Full Backup</td>
+                                        <td class="py-3"><span class="px-2.5 py-0.5 bg-green-50 text-green-600 border border-green-200 rounded text-[10px] font-semibold">Completed</span></td>
+                                        <td class="py-3 text-slate-500">30 Jun 2025 08:30 AM</td>
+                                    </tr>
+                                    <tr>
+                                        <td class="py-3">BKP-1002</td>
+                                        <td class="py-3 font-semibold text-slate-800">EC2-Prod</td>
+                                        <td class="py-3 text-slate-500">Incremental</td>
+                                        <td class="py-3"><span class="px-2.5 py-0.5 bg-green-50 text-green-600 border border-green-200 rounded text-[10px] font-semibold">Completed</span></td>
+                                        <td class="py-3 text-slate-500">30 Jun 2025 07:45 AM</td>
+                                    </tr>
+                                    <tr>
+                                        <td class="py-3">BKP-1003</td>
+                                        <td class="py-3 font-semibold text-slate-800">S3-LogArchive</td>
+                                        <td class="py-3 text-slate-500">Full Backup</td>
+                                        <td class="py-3"><span class="px-2.5 py-0.5 bg-green-50 text-green-600 border border-green-200 rounded text-[10px] font-semibold">Completed</span></td>
+                                        <td class="py-3 text-slate-500">29 Jun 2025 11:20 PM</td>
+                                    </tr>
+                                    <tr>
+                                        <td class="py-3">BKP-1004</td>
+                                        <td class="py-3 font-semibold text-slate-800">EKS-Cluster</td>
+                                        <td class="py-3 text-slate-500">Incremental</td>
+                                        <td class="py-3"><span class="px-2.5 py-0.5 bg-blue-50 text-blue-600 border border-blue-200 rounded text-[10px] font-semibold">In Progress</span></td>
+                                        <td class="py-3 text-slate-500">29 Jun 2025 10:10 PM</td>
+                                    </tr>
+                                    <tr>
+                                        <td class="py-3">BKP-1005</td>
+                                        <td class="py-3 font-semibold text-slate-800">RDS-Analytics</td>
+                                        <td class="py-3 text-slate-500">Full Backup</td>
+                                        <td class="py-3"><span class="px-2.5 py-0.5 bg-red-50 text-red-600 border border-red-200 rounded text-[10px] font-semibold">Failed</span></td>
+                                        <td class="py-3 text-slate-500">29 Jun 2025 09:00 PM</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                    <div class="flex justify-between items-center mt-4">
+                        <button class="text-xs font-semibold text-blue-600 border border-blue-200 px-4 py-2 rounded hover:bg-slate-50 transition">
+                            View All Backup Jobs &rarr;
+                        </button>
+                        <span class="text-xs text-slate-500 font-semibold">Total Backup Jobs: 24</span>
+                    </div>
+                </div>
+
+                <div class="bg-white p-6 rounded-xl border border-slate-200 shadow-sm flex flex-col justify-between">
+                    <div>
+                        <h3 class="text-sm font-bold text-slate-700 mb-4">Cost & Budget Alerts</h3>
+                        <div class="overflow-x-auto">
+                            <table class="w-full text-left text-xs text-slate-600">
+                                <thead>
+                                    <tr class="border-b border-slate-200 text-slate-400 font-semibold">
+                                        <th class="pb-3">Budget Name</th>
+                                        <th class="pb-3">Budget Limit</th>
+                                        <th class="pb-3">Current Spend</th>
+                                        <th class="pb-3">Usage</th>
+                                        <th class="pb-3 text-center">Status</th>
+                                    </tr>
+                                </thead>
+                                <tbody class="divide-y divide-slate-100 font-medium">
+                                    <tr>
+                                        <td class="py-3.5 font-semibold text-slate-800">Production Environment</td>
+                                        <td class="py-3.5 text-slate-500">$6,000</td>
+                                        <td class="py-3.5 text-slate-500">$5,400</td>
+                                        <td class="py-3.5">
+                                            <div class="flex items-center gap-2">
+                                                <div class="w-24 bg-slate-100 h-2 rounded-full overflow-hidden">
+                                                    <div class="bg-green-500 h-full rounded-full" style="width: 90%"></div>
+                                                </div>
+                                                <span>90%</span>
+                                            </div>
+                                        </td>
+                                        <td class="py-3.5 text-center"><span class="px-2.5 py-0.5 bg-green-50 text-green-600 border border-green-200 rounded-full text-[10px] font-semibold">On Track</span></td>
+                                    </tr>
+                                    <tr>
+                                        <td class="py-3.5 font-semibold text-slate-800">Development Environment</td>
+                                        <td class="py-3.5 text-slate-500">$3,000</td>
+                                        <td class="py-3.5 text-slate-500">$2,100</td>
+                                        <td class="py-3.5">
+                                            <div class="flex items-center gap-2">
+                                                <div class="w-24 bg-slate-100 h-2 rounded-full overflow-hidden">
+                                                    <div class="bg-green-500 h-full rounded-full" style="width: 70%"></div>
+                                                </div>
+                                                <span>70%</span>
+                                            </div>
+                                        </td>
+                                        <td class="py-3.5 text-center"><span class="px-2.5 py-0.5 bg-green-50 text-green-600 border border-green-200 rounded-full text-[10px] font-semibold">On Track</span></td>
+                                    </tr>
+                                    <tr>
+                                        <td class="py-3.5 font-semibold text-slate-800">Data & Analytics</td>
+                                        <td class="py-3.5 text-slate-500">$2,500</td>
+                                        <td class="py-3.5 text-slate-500">$2,300</td>
+                                        <td class="py-3.5">
+                                            <div class="flex items-center gap-2">
+                                                <div class="w-24 bg-slate-100 h-2 rounded-full overflow-hidden">
+                                                    <div class="bg-amber-500 h-full rounded-full" style="width: 92%"></div>
+                                                </div>
+                                                <span>92%</span>
+                                            </div>
+                                        </td>
+                                        <td class="py-3.5 text-center"><span class="px-2.5 py-0.5 bg-amber-50 text-amber-500 border border-amber-200 rounded-full text-[10px] font-semibold">Alert</span></td>
+                                    </tr>
+                                    <tr>
+                                        <td class="py-3.5 font-semibold text-slate-800">Security & Compliance</td>
+                                        <td class="py-3.5 text-slate-500">$1,500</td>
+                                        <td class="py-3.5 text-slate-500">$1,200</td>
+                                        <td class="py-3.5">
+                                            <div class="flex items-center gap-2">
+                                                <div class="w-24 bg-slate-100 h-2 rounded-full overflow-hidden">
+                                                    <div class="bg-green-500 h-full rounded-full" style="width: 80%"></div>
+                                                </div>
+                                                <span>80%</span>
+                                            </div>
+                                        </td>
+                                        <td class="py-3.5 text-center"><span class="px-2.5 py-0.5 bg-green-50 text-green-600 border border-green-200 rounded-full text-[10px] font-semibold">On Track</span></td>
+                                    </tr>
+                                    <tr>
+                                        <td class="py-3.5 font-semibold text-slate-800">Other Services</td>
+                                        <td class="py-3.5 text-slate-500">$1,000</td>
+                                        <td class="py-3.5 text-slate-500">$450</td>
+                                        <td class="py-3.5">
+                                            <div class="flex items-center gap-2">
+                                                <div class="w-24 bg-slate-100 h-2 rounded-full overflow-hidden">
+                                                    <div class="bg-green-500 h-full rounded-full" style="width: 45%"></div>
+                                                </div>
+                                                <span>45%</span>
+                                            </div>
+                                        </td>
+                                        <td class="py-3.5 text-center"><span class="px-2.5 py-0.5 bg-green-50 text-green-600 border border-green-200 rounded-full text-[10px] font-semibold">On Track</span></td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                    <div class="flex justify-between items-center mt-4">
+                        <button class="text-xs font-semibold text-blue-600 border border-blue-200 px-4 py-2 rounded hover:bg-slate-50 transition">
+                            View Cost Details &rarr;
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <footer class="flex flex-wrap items-center justify-between text-xs text-slate-500 border-t border-slate-200 pt-4 mt-8">
+                <div class="flex items-center gap-6">
+                    <span class="flex items-center gap-1.5"><i class="fa-regular fa-calendar-days"></i> Report Date: <strong>30 Jun 2025</strong></span>
+                    <span class="flex items-center gap-1.5"><i class="fa-solid fa-database"></i> Total Backup Jobs: <strong>24</strong></span>
+                    <span class="flex items-center gap-1.5"><i class="fa-solid fa-dollar-sign"></i> Monthly Cost: <strong>$12,450</strong></span>
+                    <span class="flex items-center gap-1.5 text-green-600"><i class="fa-solid fa-arrow-down"></i> Cost Change: <strong>8%</strong></span>
+                    <span class="flex items-center gap-1.5 text-green-600"><i class="fa-regular fa-circle-check"></i> Backup Success Rate: <strong>95%</strong></span>
+                </div>
+            </footer>
+
+        </div>
+    </main>
+
+    <script>
+        // 1. Backup Status Overview Chart (Doughnut)
+        const ctxBackup = document.getElementById('backupStatusChart').getContext('2d');
+        new Chart(ctxBackup, {
+            type: 'doughnut',
+            data: {
+                labels: ['Completed 76%', 'In Progress 16%', 'Failed 8%'],
+                datasets: [{
+                    data: [76, 16, 8],
+                    backgroundColor: ['#10b981', '#1e53e4', '#f59e0b'],
+                    borderWidth: 0
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    legend: { position: 'right', labels: { boxWidth: 12, font: { size: 11, weight: 'bold' } } }
+                },
+                cutout: '72%'
+            }
+        });
+
+        // 2. Monthly Cost Trend Chart (Line)
+        const ctxCost = document.getElementById('costTrendChart').getContext('2d');
+        new Chart(ctxCost, {
+            type: 'line',
+            data: {
+                labels: ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun'],
+                datasets: [{
+                    label: 'Monthly AWS Cost',
+                    data: [14.1, 13.0, 12.5, 13.2, 12.8, 12.45], // Represented in Thousands ($12,450 limit)
+                    borderColor: '#1e53e4',
+                    backgroundColor: 'rgba(30, 83, 228, 0.08)',
+                    fill: true,
+                    tension: 0.1,
+                    borderWidth: 2,
+                    pointRadius: 4,
+                    pointBackgroundColor: '#1e53e4'
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    legend: { display: false }
+                },
+                scales: {
+                    y: {
+                        min: 8,
+                        max: 16,
+                        ticks: {
+                            stepSize: 2,
+                            callback: function(value) { return "$" + value + "K" }
+                        }
+                    }
+                }
+            }
+        });
+
+        // 3. Cost by Service (Doughnut)
+        const ctxService = document.getElementById('costServiceChart').getContext('2d');
+        new Chart(ctxService, {
+            type: 'doughnut',
+            data: {
+                labels: ['EC2 40%', 'S3 25%', 'RDS 20%', 'Others 15%'],
+                datasets: [{
+                    data: [40, 25, 20, 15],
+                    backgroundColor: ['#1e53e4', '#f59e0b', '#10b981', '#8b5cf6'],
+                    borderWidth: 0
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    legend: { position: 'right', labels: { boxWidth: 12, font: { size: 11, weight: 'bold' } } }
+                },
+                cutout: '72%'
+            }
+        });
+    </script>
+</body>
+</html>

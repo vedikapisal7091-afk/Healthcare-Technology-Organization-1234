@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dashboard</title>
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial,sans-serif;
+}
+
+body{
+    display:flex;
+    background:whitesmoke;
+}
+
+/* Sidebar */
+
+.sidebar{
+    width:280px;
+    height:100vh;
+    background:pink;
+    color:black;
+}
+
+.sidebar h2{
+    text-align:center;
+    padding:20px;
+    background:#7f4cc8;
+    color:white;
+}
+
+.sidebar ul{
+    list-style:none;
+}
+
+.sidebar ul li{
+    padding:15px 20px;
+    cursor:pointer;
+    border-bottom:1px solid #80099d;
+    transition:0.3s;
+}
+
+.sidebar ul li:hover{
+    background:#2563eb;
+    color:white;
+}
+
+/* Main */
+
+.main{
+    flex:1;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    text-align:center;
+    height:100vh;
+    background:white;
+}
+
+/* Animated Heading */
+
+.animated-title{
+    font-size:38px;
+    font-weight:bold;
+    line-height:1.5;
+    animation:colorGlowZoom 4s infinite ease-in-out;
+}
+
+@keyframes colorGlowZoom{
+
+    /* RED */
+    0%{
+        color:#ff0000;
+        transform:scale(1);
+        text-shadow:
+        0 0 10px #ff0000,
+        0 0 20px #ff0000,
+        0 0 40px #ff0000;
+    }
+
+    /* BLUE */
+    25%{
+        color:#0080ff;
+        transform:scale(1.08);
+        text-shadow:
+        0 0 10px #0080ff,
+        0 0 20px #0080ff,
+        0 0 40px #0080ff;
+    }
+
+    /* GREEN */
+    50%{
+        color:#00cc44;
+        transform:scale(1);
+        text-shadow:
+        0 0 10px #00cc44,
+        0 0 20px #00cc44,
+        0 0 40px #00cc44;
+    }
+
+    /* YELLOW */
+    75%{
+        color:#ffd700;
+        transform:scale(1.08);
+        text-shadow:
+        0 0 10px #ffd700,
+        0 0 20px #ffd700,
+        0 0 40px #ffd700;
+    }
+
+    /* RED Again */
+    100%{
+        color:#ff0000;
+        transform:scale(1);
+        text-shadow:
+        0 0 10px #ff0000,
+        0 0 20px #ff0000,
+        0 0 40px #ff0000;
+    }
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="sidebar">
+
+<h2>DASHBOARD</h2>
+
+<ul>
+<li onclick="window.location.href='Project_Planning.html'">Project Planning</li>
+<li onclick="window.location.href='AWS Control Tower Setup.html'">AWS Control Tower Setup</li>
+<li onclick="window.location.href='Multi-Account Management.html'">Multi-Account Management</li>
+<li onclick="window.location.href='Identity&Security.html'">Identity & Security</li>
+<li onclick="window.location.href='Monitoring&Logging.html'">Monitoring & Logging</li>
+<li onclick="window.location.href='Backup&cost Management.html'">Backup & Cost Management</li>
+<li onclick="window.location.href='Intelligent Governance.html'">Intelligent Governance</li>
+<li onclick="window.location.href='Testing&Deployment.html'">Testing & Deployment</li>
+</ul>
+
+</div>
+
+<div class="main">
+
+<h1 class="animated-title">
+AWS Control Tower Multi-Account Architecture With Intelligent Governance
+<br><br>
+Healthcare Technology Organization
+</h1>
+
+</div>
+
+<script>
+
+function openDashboard(page){
+    window.location.href=page;
+}
+
+</script>
+
+</body>
+</html>
